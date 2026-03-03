@@ -4,10 +4,30 @@ class StorageArea {
     this._store = {}
   }
 
+  // Safe JSON parse that returns an error object instead of throwing
+  _safeParse(key, jsonString) {
+    try {
+      return { success: true, value: JSON.parse(jsonString) };
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      return { 
+        success: false, 
+        error: new Error(`Failed to parse stored value for key "${key}": ${err.message}. The stored data may be corrupted.`) 
+      };
+    }
+  }
+
   _get (arg) {
     if (arg == null) {
       return Object.keys(this._store).reduce((res, k) => {
-        res[k] = JSON.parse(this._store[k])
+        const parsed = this._safeParse(k, this._store[k]);
+        if (!parsed.success) {
+          // Return raw value for corrupted data but log warning
+          console.warn(parsed.error.message);
+          res[k] = this._store[k];
+        } else {
+          res[k] = parsed.value;
+        }
         return res
       }, {})
     }
@@ -15,7 +35,13 @@ class StorageArea {
     if (isString(arg)) {
       const res = {}
       if (this._store[arg] !== undefined) {
-        res[arg] = JSON.parse(this._store[arg])
+        const parsed = this._safeParse(arg, this._store[arg]);
+        if (!parsed.success) {
+          console.warn(parsed.error.message);
+          res[arg] = this._store[arg];
+        } else {
+          res[arg] = parsed.value;
+        }
       }
       return res
     }
@@ -45,7 +71,7 @@ class StorageArea {
 
   set (obj) {
     if (this._options.readOnly) {
-      return Promise.reject(new Error('This storage area is read-only'))
+      return Promise.reject(new Error('This storage area is read-only. Create a new StorageArea with readOnly: false to enable write operations.'))
     }
 
     return new Promise(resolve => {
@@ -57,8 +83,9 @@ class StorageArea {
       if (!this._options.onChanged) return
 
       const changes = Object.keys(obj).reduce((changes, key) => {
+        const parsed = this._safeParse(key, oldStore[key]);
         changes[key] = {
-          oldValue: oldStore[key] && JSON.parse(oldStore[key]),
+          oldValue: parsed.success ? parsed.value : (oldStore[key] ? this._store[key] : undefined),
           newValue: obj[key]
         }
         return changes
@@ -79,7 +106,7 @@ class StorageArea {
 
   remove (arg) {
     if (this._options.readOnly) {
-      return Promise.reject(new Error('This storage area is read-only'))
+      return Promise.reject(new Error('This storage area is read-only. Create a new StorageArea with readOnly: false to enable write operations.'))
     }
 
     return new Promise(resolve => {
@@ -91,8 +118,9 @@ class StorageArea {
       if (!this._options.onChanged) return
 
       const changes = (Array.isArray(arg) ? arg : [arg]).reduce((changes, key) => {
+        const parsed = this._safeParse(key, oldStore[key]);
         changes[key] = {
-          oldValue: oldStore[key] && JSON.parse(oldStore[key]),
+          oldValue: parsed.success ? parsed.value : (oldStore[key] ? this._store[key] : undefined),
           newValue: undefined
         }
         return changes
@@ -104,7 +132,7 @@ class StorageArea {
 
   clear () {
     if (this._options.readOnly) {
-      return Promise.reject(new Error('This storage area is read-only'))
+      return Promise.reject(new Error('This storage area is read-only. Create a new StorageArea with readOnly: false to enable write operations.'))
     }
 
     return new Promise(resolve => {
@@ -116,7 +144,11 @@ class StorageArea {
       if (!this._options.onChanged) return
 
       const changes = Object.keys(oldStore).reduce((changes, key) => {
-        changes[key] = { oldValue: JSON.parse(oldStore[key]), newValue: undefined }
+        const parsed = this._safeParse(key, oldStore[key]);
+        changes[key] = { 
+          oldValue: parsed.success ? parsed.value : (oldStore[key] ? this._store[key] : undefined), 
+          newValue: undefined 
+        }
         return changes
       }, {})
 
@@ -125,7 +157,8 @@ class StorageArea {
   }
 
   getBytesInUse () {
-    return Promise.reject(new Error('Not implemented'))
+    // Provide a more helpful error message
+    return Promise.reject(new Error('getBytesInUse() is not supported in mem-storage-area. This is a pure in-memory storage implementation. If you need byte usage tracking, consider using chrome.storage.local.getBytesInUse() in a Chrome extension context.'))
   }
 }
 
