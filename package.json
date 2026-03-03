@@ -3,6 +3,7 @@
   "version": "1.0.3",
   "description": "A WebExtension like StorageArea in memory",
   "main": "index.js",
+  "types": "index.d.ts",
   "scripts": {
     "test": "standard && nyc --reporter=lcov --reporter=text ava"
   },
