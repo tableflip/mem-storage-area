@@ -59,7 +59,7 @@ const area = new StorageArea({ name: 'myArea', onChanged, readOnly: false })
 
 ## API
 
-See [MDN storage API docs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/storage)
+See [MDN storage API docs](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage)
 
 ## Features
 
