@@ -1,18 +1,23 @@
 # mem-storage-area
 
-[![Build Status](https://travis-ci.org/tableflip/mem-storage-area.svg?branch=master)](https://travis-ci.org/tableflip/mem-storage-area)
-[![dependencies Status](https://david-dm.org/tableflip/mem-storage-area/status.svg)](https://david-dm.org/tableflip/mem-storage-area)
-[![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+[![npm version](https://img.shields.io/npm/v/mem-storage-area)](https://npmjs.com/package/mem-storage-area)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue.svg)](https://www.typescriptlang.org/)
+[![Discord](https://img.shields.io/badge/Discord-Zovo-blueviolet.svg?logo=discord)](https://discord.gg/zovo)
+[![Website](https://img.shields.io/badge/Website-zovo.one-blue)](https://zovo.one)
+[![GitHub Stars](https://img.shields.io/github/stars/theluckystrike/mem-storage-area?style=social)](https://github.com/theluckystrike/mem-storage-area)
 
-> A WebExtension like StorageArea in memory
+> A WebExtension-like StorageArea in memory — for testing browser extensions and building in-memory storage fallbacks.
 
-https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/storage
+Part of the [Zovo](https://zovo.one) developer tools family.
 
-For testing and whatever.
+## About
+
+This is a fork of [tableflip/mem-storage-area](https://github.com/tableflip/mem-storage-area) with additional features and TypeScript support. Provides a pure in-memory implementation of the Chrome/Firefox `browser.storage` API for testing extension code without requiring a browser environment.
 
 ## Install
 
-```sh
+```bash
 npm install mem-storage-area
 ```
 
@@ -56,10 +61,48 @@ const area = new StorageArea({ name: 'myArea', onChanged, readOnly: false })
 
 See [MDN storage API docs](https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/storage)
 
+## Features
+
+- ✅ Full `chrome.storage` API compatibility
+- ✅ In-memory storage for testing
+- ✅ Supports `local`, `sync`, and `managed` areas
+- ✅ `onChanged` event listeners
+- ✅ TypeScript support
+
+## Use Cases
+
+- **Testing**: Unit test your extension code without Chrome/Firefox
+- **Development**: Quick prototyping without browser APIs
+- **Fallback**: Use as an in-memory fallback when storage is unavailable
+
+## Related Zovo Repositories
+
+- [chrome-storage-plus](https://github.com/theluckystrike/chrome-storage-plus) - Type-safe storage wrapper with schema validation
+- [webext-reactive-store](https://github.com/theluckystrike/webext-reactive-store) - Reactive state store for extensions
+- [awesome-chrome-extensions-dev](https://github.com/theluckystrike/awesome-chrome-extensions-dev) - Curated list of Chrome extension development resources
+
+## Zovo Chrome Extensions
+
+- [Zovo Tab Manager](https://chrome.google.com/webstore/detail/zovo-tab-manager) - Manage tabs efficiently
+- [Zovo Focus](https://chrome.google.com/webstore/detail/zovo-focus) - Block distractions
+- [Zovo Permissions Scanner](https://chrome.google.com/webstore/detail/zovo-permissions-scanner) - Check extension privacy grades
+
+Visit [zovo.one](https://zovo.one) for more information.
+
 ## Contribute
 
-Feel free to dive in! [Open an issue](https://github.com/tableflip/mem-storage-area/issues/new) or submit PRs.
+Feel free to dive in! [Open an issue](https://github.com/theluckystrike/mem-storage-area/issues/new) or submit PRs.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
 
 ## License
 
-[MIT](LICENSE) © Alan Shaw
+[MIT](LICENSE) © Alan Shaw - Fork maintained by [Zovo](https://zovo.one)
+
+---
+
+*Built by [Zovo](https://zovo.one) - Privacy-first Chrome extensions and developer tools.*
